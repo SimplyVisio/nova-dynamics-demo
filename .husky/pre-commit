@@ -1,0 +1,5 @@
+#!/bin/sh
+
+npm run generate:types
+npx lint-staged
+npm run typecheck

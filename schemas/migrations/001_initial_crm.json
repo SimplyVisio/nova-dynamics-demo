@@ -1,0 +1,157 @@
+{
+  "version": 1,
+  "directus": "11.16.1",
+  "vendor": "postgres",
+  "collections": [
+    {
+      "collection": "customers",
+      "meta": {
+        "icon": "people",
+        "note": "CRM customers collection"
+      },
+      "schema": { "name": "customers" }
+    },
+    {
+      "collection": "deals",
+      "meta": {
+        "icon": "handshake",
+        "note": "CRM deals collection"
+      },
+      "schema": { "name": "deals" }
+    },
+    {
+      "collection": "notes",
+      "meta": {
+        "icon": "note",
+        "note": "Notes associated to deals"
+      },
+      "schema": { "name": "notes" }
+    }
+  ],
+  "fields": [
+    {
+      "collection": "customers",
+      "field": "id",
+      "type": "uuid",
+      "meta": { "hidden": true, "readonly": true },
+      "schema": { "is_primary_key": true, "has_auto_increment": false }
+    },
+    {
+      "collection": "customers",
+      "field": "full_name",
+      "type": "string",
+      "meta": { "note": "Full name of the customer" },
+      "schema": { "is_nullable": false }
+    },
+    {
+      "collection": "customers",
+      "field": "email",
+      "type": "string",
+      "meta": { "note": "Customer email address" },
+      "schema": { "is_nullable": false }
+    },
+    {
+      "collection": "customers",
+      "field": "phone",
+      "type": "string",
+      "meta": { "note": "Customer phone number" },
+      "schema": { "is_nullable": true }
+    },
+    {
+      "collection": "customers",
+      "field": "company",
+      "type": "string",
+      "meta": { "note": "Company the customer belongs to" },
+      "schema": { "is_nullable": true }
+    },
+    {
+      "collection": "customers",
+      "field": "created_at",
+      "type": "timestamp",
+      "meta": { "note": "Record creation timestamp" },
+      "schema": { "is_nullable": true }
+    },
+    {
+      "collection": "deals",
+      "field": "id",
+      "type": "uuid",
+      "meta": { "hidden": true, "readonly": true },
+      "schema": { "is_primary_key": true, "has_auto_increment": false }
+    },
+    {
+      "collection": "deals",
+      "field": "title",
+      "type": "string",
+      "meta": { "note": "Deal title or name" },
+      "schema": { "is_nullable": false }
+    },
+    {
+      "collection": "deals",
+      "field": "value",
+      "type": "decimal",
+      "meta": { "note": "Monetary value of the deal" },
+      "schema": { "is_nullable": true }
+    },
+    {
+      "collection": "deals",
+      "field": "status",
+      "type": "string",
+      "meta": { "note": "Current deal status: open, won, lost" },
+      "schema": { "is_nullable": false, "default_value": "open" }
+    },
+    {
+      "collection": "deals",
+      "field": "customer_id",
+      "type": "uuid",
+      "meta": { "note": "Foreign key to customers collection" },
+      "schema": { "is_nullable": false }
+    },
+    {
+      "collection": "deals",
+      "field": "created_at",
+      "type": "timestamp",
+      "meta": { "note": "Record creation timestamp" },
+      "schema": { "is_nullable": true }
+    },
+    {
+      "collection": "notes",
+      "field": "id",
+      "type": "uuid",
+      "meta": { "hidden": true, "readonly": true },
+      "schema": { "is_primary_key": true, "has_auto_increment": false }
+    },
+    {
+      "collection": "notes",
+      "field": "content",
+      "type": "text",
+      "meta": { "note": "Note content text" },
+      "schema": { "is_nullable": false }
+    },
+    {
+      "collection": "notes",
+      "field": "deal_id",
+      "type": "uuid",
+      "meta": { "note": "Foreign key to deals collection" },
+      "schema": { "is_nullable": false }
+    },
+    {
+      "collection": "notes",
+      "field": "created_at",
+      "type": "timestamp",
+      "meta": { "note": "Record creation timestamp" },
+      "schema": { "is_nullable": true }
+    }
+  ],
+  "relations": [
+    {
+      "collection": "deals",
+      "field": "customer_id",
+      "related_collection": "customers"
+    },
+    {
+      "collection": "notes",
+      "field": "deal_id",
+      "related_collection": "deals"
+    }
+  ]
+}
