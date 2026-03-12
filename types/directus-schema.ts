@@ -1,4 +1,3 @@
-/* eslint-disable */
 // AUTO-GENERATED FILE – DO NOT EDIT
 // Generated from Directus schema snapshot
 

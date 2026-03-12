@@ -13,7 +13,7 @@
     "test:unit": "jest tests/unit",
     "test:integration": "jest tests/integration",
     "typecheck": "npm run generate:types && tsc --noEmit",
-    "lint": "eslint src/**/*.ts",
+    "lint": "eslint src/",
     "format": "prettier --write src/**/*.ts",
     "generate:types": "ts-node scripts/generate-types.ts"
   },
@@ -42,6 +42,7 @@
     "prettier": "^3.0.0",
     "ts-jest": "^29.0.0",
     "ts-node": "^10.9.2",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.57.0"
   }
 }
